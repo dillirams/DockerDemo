@@ -1,0 +1,22 @@
+{
+  "name": "docker-composeup",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "build": "npx tsc -b",
+    "start": "npx prisma migrate dev && node dist/index.js"
+  },
+  "type": "module",
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@prisma/client": "^6.16.2",
+    "@types/express": "^5.0.3",
+    "express": "^5.1.0",
+    "prisma": "^6.16.2",
+    "typecript": "^0.0.1-security",
+    "typescript": "^5.9.2"
+  }
+}

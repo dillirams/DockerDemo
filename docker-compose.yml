@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+    postgres:
+      image: postgres
+      ports:
+        - "5433:5432"
+      environment:
+        - POSTGRES_USER=postgres
+        - POSTGRES_PASSWORD=dilli03
+        - POSTGRES_DB=docker-compose
+
+
+    user_app:
+      build:
+        network: host
+        context: ./
+        dockerfile: Dockerfile
+      environment:
+        - DATABASE_URL=postgresql://postgres:dilli03@postgres:5432/docker-compose
+      ports:
+        - "3000:3000"
+      depends_on:
+        - postgres 
+        
+
+
+  
